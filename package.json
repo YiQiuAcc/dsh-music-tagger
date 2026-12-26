@@ -1,0 +1,70 @@
+{
+  "name": "dsh-music-tagger",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Safely inspect, match, translate, preview, write, and roll back local music metadata, lyrics, and cover art from DeepSeek Harness.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "music",
+    "metadata",
+    "lyrics",
+    "cover"
+  ],
+  "license": "MIT",
+  "author": "YiQiuAcc",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YiQiuAcc/dsh-music-tagger.git"
+  },
+  "homepage": "https://github.com/YiQiuAcc/dsh-music-tagger#readme",
+  "bugs": {
+    "url": "https://github.com/YiQiuAcc/dsh-music-tagger/issues"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "packageManager": "pnpm@11.28.5",
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-rc.3"
+  },
+  "dependencies": {
+    "image-size": "^2.1.0",
+    "music-metadata": "^12.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "tsx": "4.23.13",
+    "typescript": "6.0.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && tsx --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "test:unit": "tsx --test --test-concurrency=1 \"test/unit/**/*.test.ts\"",
+    "test:online": "tsx --test --test-concurrency=1 \"test/online/**/*.test.ts\"",
+    "check": "pnpm typecheck"
+  }
+}

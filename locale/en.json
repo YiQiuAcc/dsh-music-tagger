@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Music Tagger",
+    "description": "Inspect local audio, match MusicBrainz metadata and LRCLIB lyrics, translate lyrics with the Harness model, then preview, back up, and batch-apply tags, embedded lyrics, sidecar LRC files, and cover art; lists backups for rollback."
+  }
+}
